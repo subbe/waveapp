@@ -244,10 +244,10 @@ GQL;
         $invoice = QueryObject::invoice();
 
         return <<<GQL
-query(\$businessId: ID!, \$customerId: ID, \$page: Int = 1, \$pageSize: Int = 10) {
+query(\$businessId: ID!, \$customerId: ID, \$page: Int = 1, \$pageSize: Int = 10, \$modifiedAtAfter: DateTime) {
     business(id: \$businessId) {
         id
-        invoices(customerId: \$customerId, page: \$page, pageSize: \$pageSize) {
+        invoices(customerId: \$customerId, page: \$page, pageSize: \$pageSize, modifiedAtAfter: \$modifiedAtAfter) {
             pageInfo {
                 currentPage
                 totalPages
